@@ -1,71 +1,132 @@
-# Getting Started with Create React App
+# 🛒 Kalwa Mart — Grocery Store Web App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A beginner-friendly React grocery store web application built with React and Bootstrap. Browse products, search and filter by category, sort by price, and manage a shopping cart — all powered by the DummyJSON API.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📌 Project Description
 
-### `npm start`
+Kalwa Mart is a neighbourhood grocery store web app where users can explore a wide range of products, search for what they need, filter by category, sort by price, and add items to their cart. The cart lets users adjust quantities, remove items, and see the total price before placing an order.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The project is built keeping beginner-level React concepts in mind — simple `useState`, `useEffect`, props, and component-based structure with no complex state management libraries.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🚀 Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Home Page** — Hero section with store branding, feature highlights (free delivery, fresh quality, best prices, working hours), and a promotional banner
+- **Products Page** — Fetches 100+ products from DummyJSON API with:
+  - 🔍 Live search by product name
+  - 🗂️ Filter by category (categories fetched from API)
+  - 📊 Sort by price (Low to High / High to Low)
+- **Cart Page** — Fully working cart with:
+  - Add products from the Products page
+  - Increase / decrease quantity per item
+  - Remove items
+  - Live total price calculation
+  - Cart item count badge on the navbar
+- **Services Page** — Coming soon page showing upcoming features
+- **Contact Us Page** — Contact info and a working message form with success feedback
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠️ Tech Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Technology | Usage |
+|---|---|
+| React | UI library |
+| React Router DOM | Page routing and navigation |
+| Bootstrap 5 | Styling and layout |
+| DummyJSON API | Product and category data |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 📁 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── App.js            # Root component — holds cart state, passes via Outlet context
+├── Navbar.js         # Sticky navbar with active link highlight and cart badge
+├── Home.js           # Landing page with hero, features, and promo banner
+├── Products.js       # Products grid with search, filter, and sort
+├── Cart.js           # Cart page with quantity controls and total
+├── Services.js       # Services coming soon page
+├── ContactUs.js      # Contact info and message form
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚙️ Getting Started
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 1. Clone the repository
 
-## Learn More
+```bash
+git clone https://github.com/your-username/kalwa-mart.git
+cd kalwa-mart
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 2. Install dependencies
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm install
+```
 
-### Code Splitting
+### 3. Start the development server
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm start
+```
 
-### Analyzing the Bundle Size
+The app will open at `http://localhost:3000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## 🔗 API Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+All product data is fetched from [DummyJSON](https://dummyjson.com/):
 
-### Advanced Configuration
+| Endpoint | Purpose |
+|---|---|
+| `/products?limit=100` | Fetch all products |
+| `/products/search?q={query}` | Search products by name |
+| `/products/category/{name}` | Filter by category |
+| `/products/category-list` | Fetch all category names |
+| `/products?sortBy=price&order={asc/desc}` | Sort by price |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🗺️ Routes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+| Path | Component | Description |
+|---|---|---|
+| `/` | Home | Landing page |
+| `/products` | Products | Browse, search, filter, sort |
+| `/cart` | Cart | View and manage cart items |
+| `/services` | Services | Coming soon page |
+| `/contactus` | ContactUs | Contact form and info |
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-"# react_grocery_website" 
+## 💡 How the Cart Works
+
+Cart state lives in `App.js` and is shared with all pages using React Router's `useOutletContext`. When a user clicks **+ Cart** on any product:
+
+1. If the product is already in the cart, its quantity increases by 1
+2. If it's a new product, it gets added with `qty: 1`
+3. The navbar badge updates automatically to show the total item count
+4. On the Cart page, users can increase/decrease quantity or remove items entirely
+
+---
+
+## 🙌 Acknowledgements
+
+- [DummyJSON](https://dummyjson.com/) for the free product API
+- [Bootstrap 5](https://getbootstrap.com/) for styling
+- [Pixabay](https://pixabay.com/) for the hero image
+
+---
+
+## 👨‍💻 Author
+
+**Kalwa Mart Project**  
+Built as a beginner React learning project.
